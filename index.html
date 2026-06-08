@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>心のブレーキ発見診断</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@300;400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FDF6F0;
+    --red: #8B1A1A;
+    --red-light: #C0392B;
+    --gold: #C9A84C;
+    --gold-light: #E8D5A3;
+    --brown: #3D2B1F;
+    --pink-soft: #F9EBE8;
+    --pink-mid: #F2D5CF;
+    --white: #FFFFFF;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background-color: var(--cream);
+    color: var(--brown);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── HERO ─── */
+  #section-hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 24px 64px;
+    overflow: hidden;
+    background: linear-gradient(160deg, #FDF6F0 0%, #FAEAEA 50%, #FDF6F0 100%);
+  }
+
+  .hero-deco-top {
+    position: absolute;
+    top: 0; right: 0;
+    width: 220px; height: 220px;
+    background: radial-gradient(circle at top right, rgba(192,57,43,0.18), transparent 70%);
+    pointer-events: none;
+  }
+  .hero-deco-bottom {
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 260px; height: 260px;
+    background: radial-gradient(circle at bottom left, rgba(192,57,43,0.13), transparent 70%);
+    pointer-events: none;
+  }
+  .hero-deco-gold {
+    position: absolute;
+    top: 60px; left: 20px;
+    width: 90px; height: 90px;
+    border: 2px solid var(--gold-light);
+    border-radius: 50%;
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  .hero-tagline {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 13px;
+    color: var(--red);
+    letter-spacing: 0.15em;
+    margin-bottom: 12px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-tagline::before, .hero-tagline::after {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(36px, 9vw, 56px);
+    font-weight: 700;
+    color: var(--red);
+    text-align: center;
+    line-height: 1.25;
+    margin-bottom: 6px;
+    text-shadow: 1px 2px 8px rgba(139,26,26,0.1);
+  }
+
+  .hero-subtitle {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(20px, 5vw, 28px);
+    font-weight: 600;
+    color: var(--brown);
+    text-align: center;
+    margin-bottom: 28px;
+    letter-spacing: 0.08em;
+  }
+
+  .hero-card {
+    background: var(--white);
+    border: 1.5px solid var(--gold-light);
+    border-radius: 16px;
+    padding: 20px 28px;
+    text-align: center;
+    margin-bottom: 28px;
+    max-width: 380px;
+    width: 100%;
+    box-shadow: 0 4px 20px rgba(139,26,26,0.08);
+  }
+  .hero-card .time-badge {
+    display: inline-block;
+    background: var(--pink-soft);
+    color: var(--red);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+    letter-spacing: 0.1em;
+  }
+  .hero-card p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--brown);
+  }
+  .hero-card strong {
+    color: var(--red);
+    font-weight: 700;
+  }
+
+  .hero-problems {
+    max-width: 360px;
+    width: 100%;
+    margin-bottom: 32px;
+  }
+  .hero-problems p {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 16px;
+    color: var(--brown);
+    text-align: center;
+    line-height: 2;
+    opacity: 0.85;
+  }
+
+  .hero-answer {
+    background: linear-gradient(135deg, var(--red) 0%, var(--red-light) 100%);
+    color: var(--white);
+    border-radius: 12px;
+    padding: 16px 24px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.9;
+    max-width: 380px;
+    width: 100%;
+    margin-bottom: 36px;
+    box-shadow: 0 6px 24px rgba(139,26,26,0.25);
+  }
+
+  .btn-start {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--gold) 0%, #B8872A 100%);
+    color: var(--white);
+    font-family: 'Noto Serif JP', serif;
+    font-size: 17px;
+    font-weight: 600;
+    padding: 18px 52px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    box-shadow: 0 6px 24px rgba(201,168,76,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-start:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(201,168,76,0.5); }
+  .btn-start:active { transform: translateY(0); }
+
+  .hero-note {
+    margin-top: 16px;
+    font-size: 12px;
+    color: #999;
+    letter-spacing: 0.08em;
+  }
+
+  /* ─── QUIZ ─── */
+  #section-quiz {
+    display: none;
+    min-height: 100vh;
+    padding: 40px 24px 80px;
+    background: linear-gradient(180deg, #FDF6F0 0%, #FAEAEA 100%);
+  }
+
+  .quiz-header {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+  .quiz-header h2 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 14px;
+    color: var(--red);
+    letter-spacing: 0.15em;
+    margin-bottom: 12px;
+  }
+
+  .progress-wrap {
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  .progress-bar-bg {
+    background: var(--pink-mid);
+    border-radius: 99px;
+    height: 6px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    background: linear-gradient(90deg, var(--gold), var(--red-light));
+    height: 100%;
+    border-radius: 99px;
+    transition: width 0.5s ease;
+    width: 0%;
+  }
+  .progress-text {
+    font-size: 12px;
+    color: var(--red);
+    text-align: right;
+    margin-top: 6px;
+  }
+
+  .question-wrap {
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .question-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 32px 28px;
+    box-shadow: 0 4px 24px rgba(139,26,26,0.08);
+    border: 1px solid var(--pink-mid);
+    animation: fadeSlide 0.4s ease;
+  }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .question-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--red), var(--red-light));
+    color: var(--white);
+    border-radius: 50%;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  .question-text {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--brown);
+    line-height: 1.6;
+    margin-bottom: 28px;
+    letter-spacing: 0.05em;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .option-btn {
+    background: var(--cream);
+    border: 1.5px solid var(--pink-mid);
+    border-radius: 12px;
+    padding: 14px 12px;
+    text-align: center;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--brown);
+    cursor: pointer;
+    transition: all 0.2s;
+    line-height: 1.5;
+  }
+  .option-btn:hover {
+    background: var(--pink-soft);
+    border-color: var(--red-light);
+    color: var(--red);
+    transform: translateY(-1px);
+  }
+  .option-btn.selected {
+    background: linear-gradient(135deg, var(--red), var(--red-light));
+    border-color: var(--red);
+    color: var(--white);
+    box-shadow: 0 4px 16px rgba(139,26,26,0.25);
+  }
+  .option-score { display: none; }
+
+  .quiz-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 520px;
+    margin: 24px auto 0;
+    gap: 12px;
+  }
+
+  .btn-prev {
+    background: transparent;
+    border: 1.5px solid var(--pink-mid);
+    color: var(--brown);
+    font-size: 14px;
+    padding: 12px 24px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-prev:hover { background: var(--pink-soft); }
+  .btn-prev:disabled { opacity: 0.3; cursor: default; }
+
+  .btn-next {
+    flex: 1;
+    background: linear-gradient(135deg, var(--red), var(--red-light));
+    color: var(--white);
+    font-family: 'Noto Serif JP', serif;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 14px 32px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    letter-spacing: 0.1em;
+    box-shadow: 0 4px 16px rgba(139,26,26,0.25);
+    transition: all 0.2s;
+  }
+  .btn-next:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(139,26,26,0.35); }
+  .btn-next:disabled { opacity: 0.4; cursor: default; transform: none; }
+
+  /* ─── RESULT ─── */
+  #section-result {
+    display: none;
+    min-height: 100vh;
+    padding: 48px 24px 80px;
+    background: linear-gradient(160deg, #FDF6F0 0%, #FAEAEA 50%, #FDF6F0 100%);
+  }
+
+  .result-header {
+    text-align: center;
+    margin-bottom: 32px;
+    animation: fadeSlide 0.6s ease;
+  }
+  .result-header .label {
+    font-size: 13px;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .result-header h2 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 15px;
+    color: var(--brown);
+    opacity: 0.7;
+    margin-bottom: 4px;
+  }
+
+  .result-card {
+    max-width: 520px;
+    margin: 0 auto 32px;
+    background: var(--white);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(139,26,26,0.12);
+    animation: fadeSlide 0.7s ease 0.1s both;
+    border: 1px solid var(--pink-mid);
+  }
+
+  .result-card-header {
+    background: linear-gradient(135deg, var(--red) 0%, #A02020 100%);
+    padding: 28px 28px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .result-card-header::before {
+    content: '';
+    position: absolute;
+    top: -20px; right: -20px;
+    width: 120px; height: 120px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 50%;
+  }
+
+  .result-illust-wrap {
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: center;
+  }
+  .result-illust {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    border: 3px solid rgba(255,255,255,0.5);
+    object-fit: cover;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    background: rgba(255,255,255,0.15);
+  }
+  /* 画像がない場合のプレースホルダー */
+  .result-illust-placeholder {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    border: 3px solid rgba(255,255,255,0.4);
+    background: rgba(255,255,255,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px;
+    font-size: 48px;
+  }
+  .result-type-label {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.9);
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+  }
+  .result-type-name {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(24px, 7vw, 32px);
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+  .result-brake-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 4px;
+    letter-spacing: 0.1em;
+  }
+  .result-brake-text {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    color: var(--white);
+    font-family: 'Noto Serif JP', serif;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 8px 20px;
+    border-radius: 8px;
+    letter-spacing: 0.05em;
+  }
+
+  .result-card-body {
+    padding: 28px;
+  }
+
+  .result-section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Noto Serif JP', serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--red);
+    margin-bottom: 14px;
+    letter-spacing: 0.1em;
+  }
+  .result-section-title::before {
+    content: '';
+    display: block;
+    width: 4px; height: 16px;
+    background: linear-gradient(180deg, var(--gold), var(--red-light));
+    border-radius: 2px;
+  }
+
+  .result-traits {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .trait-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--brown);
+    line-height: 1.6;
+  }
+  .trait-item::before {
+    content: '✦';
+    color: var(--gold);
+    font-size: 11px;
+    margin-top: 4px;
+    flex-shrink: 0;
+  }
+
+  .result-message {
+    background: var(--pink-soft);
+    border-left: 3px solid var(--red);
+    border-radius: 0 12px 12px 0;
+    padding: 18px 20px;
+    margin-bottom: 28px;
+  }
+  .result-message p {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 15px;
+    line-height: 2;
+    color: var(--brown);
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px dashed var(--pink-mid);
+    margin: 24px 0;
+  }
+
+  /* ─── OUTRO / LINE CTA ─── */
+  .outro-wrap {
+    max-width: 520px;
+    margin: 0 auto;
+    animation: fadeSlide 0.8s ease 0.2s both;
+  }
+
+  .outro-text {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+  .outro-text p {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 15px;
+    line-height: 2;
+    color: var(--brown);
+  }
+
+  .cta-card {
+    background: linear-gradient(135deg, #1A1A1A 0%, #2D2D2D 100%);
+    border-radius: 20px;
+    padding: 28px 24px;
+    text-align: center;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+  }
+  .cta-card .badge {
+    display: inline-block;
+    background: #06C755;
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 4px;
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+  }
+  .cta-card h3 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 18px;
+    color: var(--white);
+    line-height: 1.6;
+    margin-bottom: 8px;
+  }
+  .cta-card p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  .btn-line {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #06C755;
+    color: var(--white);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 16px 40px;
+    border-radius: 50px;
+    text-decoration: none;
+    width: 100%;
+    letter-spacing: 0.08em;
+    box-shadow: 0 4px 20px rgba(6,199,85,0.4);
+    transition: all 0.2s;
+    border: none;
+    cursor: pointer;
+  }
+  .btn-line:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(6,199,85,0.5); }
+
+  .line-icon {
+    width: 24px; height: 24px;
+  }
+
+  .btn-retry {
+    display: block;
+    text-align: center;
+    font-size: 13px;
+    color: var(--red);
+    text-decoration: underline;
+    cursor: pointer;
+    margin-top: 16px;
+    background: none;
+    border: none;
+    font-family: inherit;
+    letter-spacing: 0.05em;
+  }
+
+  /* ─── ORNAMENT ─── */
+  .ornament {
+    text-align: center;
+    color: var(--gold);
+    font-size: 18px;
+    letter-spacing: 0.3em;
+    margin: 20px 0;
+    opacity: 0.7;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (min-width: 600px) {
+    .hero-card, .hero-problems, .hero-answer { max-width: 460px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section id="section-hero">
+  <div class="hero-deco-top"></div>
+  <div class="hero-deco-bottom"></div>
+  <div class="hero-deco-gold"></div>
+
+  <p class="hero-tagline">あなたを止めているのは、あなたのせいじゃない</p>
+
+  <h1 class="hero-title">心のブレーキ</h1>
+  <p class="hero-subtitle">発見診断</p>
+
+  <div class="hero-problems">
+    <p>
+      理想がわからない。<br>
+      自信が持てない。<br>
+      行動できない。
+    </p>
+  </div>
+
+  <div class="hero-answer">
+    それは能力不足ではありません。<br>
+    あなたを止めている<br>
+    <strong style="font-size:16px;">「心のブレーキ」</strong>があるだけです。
+  </div>
+
+  <div class="hero-card">
+    <span class="time-badge">たった 3 分で</span>
+    <p>今のあなたを縛っている<br><strong>思い込みの正体</strong>がわかります。</p>
+  </div>
+
+  <button class="btn-start" onclick="startQuiz()">診断をはじめる</button>
+  <p class="hero-note">全12問 ・ 無料</p>
+</section>
+
+<!-- ═══════════════ QUIZ ═══════════════ -->
+<section id="section-quiz">
+  <div class="quiz-header">
+    <h2>心のブレーキ発見診断</h2>
+    <div class="progress-wrap">
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progress-fill"></div>
+      </div>
+      <p class="progress-text" id="progress-text">1 / 12</p>
+    </div>
+  </div>
+
+  <div class="question-wrap">
+    <div class="question-card" id="question-card">
+      <div class="question-num" id="q-num">1</div>
+      <p class="question-text" id="q-text"></p>
+      <div class="options-grid" id="options-grid"></div>
+    </div>
+  </div>
+
+  <div class="quiz-nav">
+    <button class="btn-prev" id="btn-prev" onclick="prevQ()" disabled>◀ 戻る</button>
+    <button class="btn-next" id="btn-next" onclick="nextQ()" disabled>次へ ▶</button>
+  </div>
+</section>
+
+<!-- ═══════════════ RESULT ═══════════════ -->
+<section id="section-result">
+  <div class="result-header">
+    <p class="label">✦ RESULT ✦</p>
+    <h2>あなたの心のブレーキは…</h2>
+  </div>
+
+  <div class="result-card" id="result-card">
+    <div class="result-card-header">
+      <div class="result-illust-wrap">
+        <!-- イラスト画像: img/type-1.png 〜 img/type-6.png を用意してください -->
+        <img class="result-illust" id="r-illust" src="" alt="" onerror="this.style.display='none';document.getElementById('r-illust-placeholder').style.display='flex';">
+        <div class="result-illust-placeholder" id="r-illust-placeholder" style="display:none;"></div>
+      </div>
+      <span class="result-type-label">あなたのタイプ</span>
+      <p class="result-type-name" id="r-name"></p>
+      <p class="result-brake-label">心のブレーキ</p>
+      <span class="result-brake-text" id="r-brake"></span>
+    </div>
+    <div class="result-card-body">
+      <p class="result-section-title">こんな特徴がありませんか？</p>
+      <div class="result-traits" id="r-traits"></div>
+      <hr class="divider">
+      <p class="result-section-title">あなたへのメッセージ</p>
+      <div class="result-message">
+        <p id="r-message"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="outro-wrap">
+    <div class="ornament">✦ ✦ ✦</div>
+    <div class="outro-text">
+      <p>
+        あなたの診断結果はいかがでしたか？<br><br>
+        心のブレーキは、あなたが弱いからあるのではありません。<br>
+        これまで頑張って生きてきた証です。<br><br>
+        でも、そのブレーキを握ったままでは、<br>
+        理想の未来へ進むことはできません。
+      </p>
+    </div>
+
+    <div class="cta-card">
+      <span class="badge">LINE登録特典</span>
+      <h3>心のブレーキを外す<br>7日間内観ワーク</h3>
+      <p>本当の自分の声を聞いてみませんか？<br>あなたの人生を変えるヒントをお届けします。</p>
+      <a href="https://lin.ee/XXXXXXXX" class="btn-line" id="line-btn">
+        <svg class="line-icon" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2C6.48 2 2 6.03 2 11c0 3.16 1.76 5.95 4.44 7.63L5.5 22l4.24-2.22A10.6 10.6 0 0012 20c5.52 0 10-4.03 10-9S17.52 2 12 2zm-3 11.5H7.5V9H9v4.5zm3.75 0h-1.5V9h1.5v4.5zM16.5 13.5H15V9h1.5v4.5z"/>
+        </svg>
+        LINEで7日間ワークを受け取る
+      </a>
+    </div>
+
+    <button class="btn-retry" onclick="retryQuiz()">もう一度診断する</button>
+  </div>
+</section>
+
+<script>
+const questions = [
+  { text: "何もしていないと焦る",           type: 0 }, // 頑張りすぎ
+  { text: "人に頼るのが苦手",               type: 3 }, // 自信喪失
+  { text: "断ることに罪悪感がある",         type: 1 }, // 我慢しすぎ
+  { text: "SNSで人の反応が気になる",        type: 2 }, // 人の目
+  { text: "失敗すると落ち込みやすい",       type: 4 }, // 完璧主義
+  { text: "完璧に準備してから始めたい",     type: 4 }, // 完璧主義
+  { text: "自分より他人を優先することが多い", type: 1 }, // 我慢しすぎ
+  { text: "褒められても素直に受け取れない", type: 3 }, // 自信喪失
+  { text: "本音を言うのが苦手",             type: 5 }, // 愛され我慢
+  { text: "「もっと頑張らなきゃ」と思うことが多い", type: 0 }, // 頑張りすぎ
+  { text: "嫌われるのが怖い",               type: 2 }, // 人の目
+  { text: "休むことに罪悪感がある",         type: 0 }, // 頑張りすぎ
+];
+
+const options = [
+  { label: "よく当てはまる",             score: 4 },
+  { label: "どちらかというと当てはまる", score: 3 },
+  { label: "あまり当てはまらない",       score: 2 },
+  { label: "当てはまらない",             score: 1 },
+];
+
+const typeIllust = [
+  { src: "img/type-1.png", emoji: "💪" }, // 頑張りすぎ
+  { src: "img/type-2.png", emoji: "🤍" }, // 我慢しすぎ
+  { src: "img/type-3.png", emoji: "📱" }, // 人の目
+  { src: "img/type-4.png", emoji: "🌱" }, // 自信喪失
+  { src: "img/type-5.png", emoji: "💻" }, // 完璧主義
+  { src: "img/type-6.png", emoji: "🫂" }, // 愛され我慢
+];
+
+const results = [
+  {
+    name: "頑張りすぎタイプ",
+    brake: "「頑張らなければ価値がない」",
+    traits: ["休むことに罪悪感がある", "成果が出ても満足できない", "常に何かしていないと不安", "人に頼るのが苦手"],
+    message: "あなたは十分頑張っています。\n\n今必要なのは、\nもっと頑張ることではなく\n「受け取ること」かもしれません。",
+  },
+  {
+    name: "我慢しすぎタイプ",
+    brake: "「人に迷惑をかけてはいけない」",
+    traits: ["頼み事が苦手", "断れない", "優先順位がいつも他人", "気づけば疲れ果てている"],
+    message: "あなたが我慢することで\n救われる人はいません。\n\nまずは自分を大切にすることから\n始めてみましょう。",
+  },
+  {
+    name: "人の目が気になるタイプ",
+    brake: "「嫌われてはいけない」",
+    traits: ["SNSの反応が気になる", "周りの評価を優先してしまう", "批判が怖い", "本音を隠してしまう"],
+    message: "全員に好かれる必要はありません。\n\nあなたらしさを出した時、\n本当に応援してくれる人が集まります。",
+  },
+  {
+    name: "自信喪失タイプ",
+    brake: "「私なんてまだまだ」",
+    traits: ["資格や勉強ばかり増える", "行動する前に不安になる", "他人と比較して落ち込む", "完璧になるまで動けない"],
+    message: "自信は持ってから行動するものではありません。\n\n行動した先に\n少しずつ育っていくものです。",
+  },
+  {
+    name: "完璧主義タイプ",
+    brake: "「失敗してはいけない」",
+    traits: ["準備に時間がかかる", "なかなかスタートできない", "小さなミスを責める", "チャレンジが怖い"],
+    message: "成功している人ほど\nたくさん失敗しています。\n\n完璧を目指すより、\nまずは一歩踏み出してみましょう。",
+  },
+  {
+    name: "愛され我慢タイプ",
+    brake: "「愛されるには我慢が必要」",
+    traits: ["恋愛で尽くしすぎる", "嫌なことを言えない", "期待に応え続けてしまう", "自分の気持ちがわからない"],
+    message: "愛は我慢の先にあるものではありません。\n\nありのままのあなたに\n愛される価値があります。",
+  },
+];
+
+let current = 0;
+let answers = new Array(questions.length).fill(null);
+
+function startQuiz() {
+  document.getElementById('section-hero').style.display = 'none';
+  document.getElementById('section-quiz').style.display = 'block';
+  window.scrollTo(0, 0);
+  renderQ();
+}
+
+function renderQ() {
+  const q = questions[current];
+  const card = document.getElementById('question-card');
+
+  card.style.animation = 'none';
+  void card.offsetWidth;
+  card.style.animation = 'fadeSlide 0.4s ease';
+
+  document.getElementById('q-num').textContent = current + 1;
+  document.getElementById('q-text').textContent = q.text;
+
+  const grid = document.getElementById('options-grid');
+  grid.innerHTML = '';
+  options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn' + (answers[current] === opt.score ? ' selected' : '');
+    btn.innerHTML = `<span class="option-score">${opt.score}</span>${opt.label}`;
+    btn.onclick = () => selectOption(opt.score);
+    grid.appendChild(btn);
+  });
+
+  const pct = ((current + 1) / questions.length) * 100;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-text').textContent = `${current + 1} / ${questions.length}`;
+
+  document.getElementById('btn-prev').disabled = current === 0;
+  document.getElementById('btn-next').disabled = answers[current] === null;
+  document.getElementById('btn-next').textContent =
+    current === questions.length - 1 ? '結果を見る ✦' : '次へ ▶';
+}
+
+function selectOption(score) {
+  answers[current] = score;
+  document.querySelectorAll('.option-btn').forEach(btn => btn.classList.remove('selected'));
+  document.querySelectorAll('.option-btn').forEach(btn => {
+    const s = parseInt(btn.querySelector('.option-score').textContent);
+    if (s === score) btn.classList.add('selected');
+  });
+  document.getElementById('btn-next').disabled = false;
+
+  // 少し待ってから自動で次へ
+  setTimeout(() => {
+    if (answers[current] !== null) nextQ();
+  }, 400);
+}
+
+function nextQ() {
+  if (answers[current] === null) return;
+  if (current < questions.length - 1) {
+    current++;
+    renderQ();
+  } else {
+    showResult();
+  }
+}
+
+function prevQ() {
+  if (current > 0) {
+    current--;
+    renderQ();
+  }
+}
+
+function showResult() {
+  // 各タイプのスコアを集計
+  const scores = new Array(6).fill(0);
+  answers.forEach((ans, i) => {
+    if (ans !== null) scores[questions[i].type] += ans;
+  });
+
+  // 最高スコアのタイプを選ぶ（同点は先のタイプ優先）
+  let maxIdx = 0;
+  for (let i = 1; i < scores.length; i++) {
+    if (scores[i] > scores[maxIdx]) maxIdx = i;
+  }
+
+  const r = results[maxIdx];
+
+  // イラスト設定
+  const illust = typeIllust[maxIdx];
+  const img = document.getElementById('r-illust');
+  const placeholder = document.getElementById('r-illust-placeholder');
+  img.src = illust.src;
+  img.alt = r.name;
+  img.style.display = 'block';
+  placeholder.textContent = illust.emoji;
+  placeholder.style.display = 'none';
+
+  document.getElementById('r-name').textContent = r.name;
+  document.getElementById('r-brake').textContent = r.brake;
+
+  const traitsEl = document.getElementById('r-traits');
+  traitsEl.innerHTML = '';
+  r.traits.forEach(t => {
+    const div = document.createElement('div');
+    div.className = 'trait-item';
+    div.textContent = t;
+    traitsEl.appendChild(div);
+  });
+
+  document.getElementById('r-message').innerHTML = r.message.replace(/\n/g, '<br>');
+
+  document.getElementById('section-quiz').style.display = 'none';
+  document.getElementById('section-result').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+
+function retryQuiz() {
+  current = 0;
+  answers = new Array(questions.length).fill(null);
+  document.getElementById('section-result').style.display = 'none';
+  document.getElementById('section-hero').style.display = 'flex';
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
